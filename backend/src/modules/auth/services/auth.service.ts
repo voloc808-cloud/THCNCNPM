@@ -24,6 +24,7 @@ const signAccessToken = (userId: string, role: Role) =>
 const signRefreshToken = (userId: string) =>
   jwt.sign({ type: "refresh" }, env.JWT_REFRESH_SECRET, {
     subject: userId,
+    jwtid: createOpaqueToken(),
     expiresIn: env.JWT_REFRESH_EXPIRES_IN as SignOptions["expiresIn"],
   });
 const tokenExpiry = (token: string) => {

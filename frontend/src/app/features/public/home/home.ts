@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { CurrencyPipe, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { catchError, forkJoin, of } from 'rxjs';
 import { BarberScene } from './barber-scene/barber-scene';
 import { CustomerApiService } from '../../customer/services/customer-api.service';
 import { ChatWidget } from './chat-widget/chat-widget';
@@ -61,6 +61,8 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   private counterFrame = 0;
 
   @ViewChild('numbers') private numbersRef?: ElementRef<HTMLElement>;
+  @ViewChild('heroVideo') private heroVideoRef?: ElementRef<HTMLVideoElement>;
+  @ViewChild('aboutVideo') private aboutVideoRef?: ElementRef<HTMLVideoElement>;
   @ViewChild('storyCopy') private storyRef?: ElementRef<HTMLElement>;
   @ViewChild('quote') private quoteRef?: ElementRef<HTMLElement>;
   @ViewChild('servicesHeading') private servicesHeadingRef?: ElementRef<HTMLElement>;
@@ -128,36 +130,40 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     forkJoin({
-      services: this.api.getServices(),
-      staff: this.api.getStaff(),
-      lookbook: this.api.getLookbook(),
+      services: this.api.getServices().pipe(catchError(() => of(null))),
+      staff: this.api.getStaff().pipe(catchError(() => of(null))),
+      lookbook: this.api.getLookbook().pipe(catchError(() => of(null))),
     }).subscribe({
       next: ({ services, staff, lookbook }) => {
-        const serviceItems = services.data.items.slice(0, 5).map((item, index) => ({
-          no: String(index + 1).padStart(2, '0'),
-          name: item.name,
-          description: item.description,
-          price: Number(item.price),
-          time: `${item.durationMinutes} phút`,
-          imageUrl: item.imageUrl,
-        }));
-        const staffItems = staff.data.items.slice(0, 6).map((item) => ({
-          id: item.id,
-          initial: item.user.fullName.trim().charAt(0).toUpperCase(),
-          name: item.user.fullName,
-          role: `${item.yearsOfExperience >= 7 ? 'Master Barber' : 'Senior Barber'} · ${item.yearsOfExperience} năm`,
-          skill:
-            item.specialties ||
-            item.services
-              .map((entry) => entry.service.name)
-              .slice(0, 3)
-              .join(' / ') ||
-            'Royal Barber',
-          imageUrl: item.user.avatarUrl,
-        }));
-        if (serviceItems.length) this.services.set(serviceItems);
-        if (staffItems.length) this.team.set(staffItems);
-        if (lookbook.data.length)
+        if (services) {
+          const serviceItems = services.data.items.slice(0, 5).map((item, index) => ({
+            no: String(index + 1).padStart(2, '0'),
+            name: item.name,
+            description: item.description,
+            price: Number(item.price),
+            time: `${item.durationMinutes} phút`,
+            imageUrl: item.imageUrl,
+          }));
+          if (serviceItems.length) this.services.set(serviceItems);
+        }
+        if (staff) {
+          const staffItems = staff.data.items.slice(0, 6).map((item) => ({
+            id: item.id,
+            initial: item.user.fullName.trim().charAt(0).toUpperCase(),
+            name: item.user.fullName,
+            role: `${item.yearsOfExperience >= 7 ? 'Master Barber' : 'Senior Barber'} · ${item.yearsOfExperience} năm`,
+            skill:
+              item.specialties ||
+              item.services
+                .map((entry) => entry.service.name)
+                .slice(0, 3)
+                .join(' / ') ||
+              'Royal Barber',
+            imageUrl: item.user.avatarUrl,
+          }));
+          if (staffItems.length) this.team.set(staffItems);
+        }
+        if (lookbook?.data.length)
           this.looks.set(
             lookbook.data.map((item) => ({
               id: item.id,
@@ -166,12 +172,14 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
             })),
           );
       },
-      error: () => undefined,
     });
   }
 
   ngAfterViewInit() {
     if (!isPlatformBrowser(this.platformId)) return;
+
+    this.startVideo(this.heroVideoRef?.nativeElement);
+    this.startVideo(this.aboutVideoRef?.nativeElement);
 
     this.setupStoryAnimation();
     this.setupQuoteAnimation();
@@ -211,6 +219,19 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       );
       this.numberObserver.observe(numbers);
     });
+  }
+
+  private startVideo(video?: HTMLVideoElement) {
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    const play = () => {
+      if (video.paused) void video.play().catch(() => undefined);
+    };
+
+    play();
+    video.addEventListener('canplay', play, { once: true });
   }
 
   private setupStoryAnimation() {

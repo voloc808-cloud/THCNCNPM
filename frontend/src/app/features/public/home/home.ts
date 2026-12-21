@@ -11,8 +11,9 @@ import {
   signal,
 } from '@angular/core';
 import { CurrencyPipe, isPlatformBrowser } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
-import { catchError, forkJoin, of } from 'rxjs';
+import { catchError, forkJoin, of, retry, throwError, timer, timeout } from 'rxjs';
 import { BarberScene } from './barber-scene/barber-scene';
 import { CustomerApiService } from '../../customer/services/customer-api.service';
 import { ChatWidget } from './chat-widget/chat-widget';
@@ -38,6 +39,22 @@ interface HomeLook {
   title: string;
   imageUrl: string | null;
 }
+
+const retryTransientErrors = <T>() =>
+  retry<T>({
+    delay: (error: unknown, retryCount) => {
+      if (
+        error instanceof HttpErrorResponse &&
+        error.status > 0 &&
+        error.status < 500
+      ) {
+        return throwError(() => error);
+      }
+
+      const delayMs = Math.min(1000 * 2 ** Math.min(retryCount - 1, 3), 8000);
+      return timer(delayMs);
+    },
+  });
 
 @Component({
   selector: 'app-home',
@@ -130,9 +147,15 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     forkJoin({
-      services: this.api.getServices().pipe(catchError(() => of(null))),
-      staff: this.api.getStaff().pipe(catchError(() => of(null))),
-      lookbook: this.api.getLookbook().pipe(catchError(() => of(null))),
+      services: this.api
+        .getServices()
+        .pipe(timeout({ first: 15000 }), retryTransientErrors(), catchError(() => of(null))),
+      staff: this.api
+        .getStaff()
+        .pipe(timeout({ first: 15000 }), retryTransientErrors(), catchError(() => of(null))),
+      lookbook: this.api
+        .getLookbook()
+        .pipe(timeout({ first: 15000 }), retryTransientErrors(), catchError(() => of(null))),
     }).subscribe({
       next: ({ services, staff, lookbook }) => {
         if (services) {

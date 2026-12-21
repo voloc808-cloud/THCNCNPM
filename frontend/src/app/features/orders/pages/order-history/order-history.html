@@ -33,6 +33,14 @@
             ><strong>{{ line.lineTotal | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN' }}</strong>
           </div>
         }
+        <div class="payment-info">
+          <strong>Thanh toán: {{ paymentLabel(item.paymentMethod) }}</strong>
+          @if (item.paymentMethod === 'BANK_TRANSFER') {
+            <img [src]="bankQrUrl(item)" alt="Mã QR thanh toán đơn hàng" />
+            <span>Vietcombank · 1032093945 · VO THAI LOC</span>
+            <span>Nội dung: {{ item.code }}</span>
+          }
+        </div>
         <footer>
           <span>Giao đến: {{ item.shippingAddress }}</span
           ><strong>{{ item.total | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN' }}</strong>

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { OrderStatus } from "../../../generated/prisma/enums.js";
+import { OrderStatus, PaymentMethod } from "../../../generated/prisma/enums.js";
 import { paginationSchema } from "../../../common/utils/pagination.js";
 export const orderIdSchema = z.object({ id: z.string().cuid() });
 export const createOrderSchema = z.object({
@@ -25,6 +25,7 @@ export const createOrderSchema = z.object({
     .regex(/^[0-9+]{9,15}$/),
   shippingAddress: z.string().trim().min(10).max(500),
   customerNote: z.string().trim().max(1000).optional(),
+  paymentMethod: z.nativeEnum(PaymentMethod).default(PaymentMethod.CASH_ON_DELIVERY),
 });
 export const orderListSchema = paginationSchema.extend({
   status: z.nativeEnum(OrderStatus).optional(),

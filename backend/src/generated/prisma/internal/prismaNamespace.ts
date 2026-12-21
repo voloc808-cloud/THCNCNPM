@@ -1794,6 +1794,7 @@ export const OrderScalarFieldEnum = {
   code: 'code',
   userId: 'userId',
   status: 'status',
+  paymentMethod: 'paymentMethod',
   subtotal: 'subtotal',
   shippingFee: 'shippingFee',
   total: 'total',
@@ -2095,6 +2096,13 @@ export type EnumAppointmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'OrderStatus'
  */
 export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMethod'
+ */
+export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
     
 
 

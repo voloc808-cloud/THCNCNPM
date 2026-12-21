@@ -22,6 +22,45 @@
         ><label class="wide"
           >Ghi chú<textarea name="note" [(ngModel)]="customerNote"></textarea>
         </label>
+        <fieldset class="payment-method wide">
+          <legend>Phương thức thanh toán</legend>
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="paymentMethod"
+              [value]="'BANK_TRANSFER'"
+              [(ngModel)]="paymentMethod"
+            />
+            <span>
+              <strong>Chuyển khoản ngân hàng</strong>
+              <small>Quét mã VietQR để thanh toán</small>
+            </span>
+          </label>
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="paymentMethod"
+              [value]="'CASH_ON_DELIVERY'"
+              [(ngModel)]="paymentMethod"
+            />
+            <span>
+              <strong>Thanh toán bằng tiền mặt</strong>
+              <small>Trả tiền khi nhận hàng</small>
+            </span>
+          </label>
+          @if (paymentMethod === 'BANK_TRANSFER') {
+            <div class="bank-transfer">
+              <img [src]="bankQrUrl()" alt="Mã QR chuyển khoản Vietcombank" />
+              <div>
+                <strong>Vietcombank</strong>
+                <span>Chủ tài khoản: VO THAI LOC</span>
+                <span>Số tài khoản: 1032093945</span>
+                <span>Số tiền: {{ paymentTotal | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN' }}</span>
+                <small>Nội dung chuyển khoản: ROYAL BARBER</small>
+              </div>
+            </div>
+          }
+        </fieldset>
       </div>
       <aside>
         <h2>Đơn hàng</h2>

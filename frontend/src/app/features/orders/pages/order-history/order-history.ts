@@ -56,6 +56,17 @@ export class OrderHistory implements OnInit {
       error: (e) => this.fail(e),
     });
   }
+  paymentLabel(method: Order['paymentMethod']) {
+    return method === 'BANK_TRANSFER' ? 'Chuyển khoản ngân hàng' : 'Thanh toán khi nhận hàng';
+  }
+  bankQrUrl(item: Order) {
+    const params = new URLSearchParams({
+      amount: String(Number(item.total)),
+      addInfo: item.code,
+      accountName: 'VO THAI LOC',
+    });
+    return `https://img.vietqr.io/image/VCB-1032093945-compact2.png?${params.toString()}`;
+  }
   label(s: OrderStatus) {
     return (
       {

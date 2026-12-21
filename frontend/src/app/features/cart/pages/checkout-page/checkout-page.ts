@@ -8,6 +8,7 @@ import type { ApiError } from '../../../../core/auth/auth.models';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { CartService } from '../../services/cart.service';
 import { OrderApiService } from '../../../orders/services/order-api.service';
+import type { PaymentMethod } from '../../../orders/models/order.models';
 @Component({
   selector: 'app-checkout-page',
   imports: [FormsModule, CurrencyPipe, RouterLink],
@@ -25,6 +26,21 @@ export class CheckoutPage implements OnInit {
   recipientPhone = '';
   shippingAddress = '';
   customerNote = '';
+  paymentMethod: PaymentMethod = 'CASH_ON_DELIVERY';
+
+  get paymentTotal() {
+    const subtotal = this.cart.subtotal();
+    return subtotal + (subtotal >= 500000 ? 0 : 30000);
+  }
+
+  bankQrUrl() {
+    const params = new URLSearchParams({
+      amount: String(this.paymentTotal),
+      addInfo: 'ROYAL BARBER',
+      accountName: 'VO THAI LOC',
+    });
+    return `https://img.vietqr.io/image/VCB-1032093945-compact2.png?${params.toString()}`;
+  }
   ngOnInit() {
     const u = this.auth.user();
     this.recipientName = u?.fullName ?? '';
@@ -40,6 +56,7 @@ export class CheckoutPage implements OnInit {
         recipientPhone: this.recipientPhone.trim(),
         shippingAddress: this.shippingAddress.trim(),
         customerNote: this.customerNote.trim() || undefined,
+        paymentMethod: this.paymentMethod,
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({

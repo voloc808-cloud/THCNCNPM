@@ -286,6 +286,7 @@ export const OrderScalarFieldEnum = {
   code: 'code',
   userId: 'userId',
   status: 'status',
+  paymentMethod: 'paymentMethod',
   subtotal: 'subtotal',
   shippingFee: 'shippingFee',
   total: 'total',

@@ -71,6 +71,7 @@ export const orderService = {
             subtotal,
             shippingFee,
             total: subtotal + shippingFee,
+            paymentMethod: input.paymentMethod,
             recipientName: input.recipientName,
             recipientPhone: input.recipientPhone,
             shippingAddress: input.shippingAddress,

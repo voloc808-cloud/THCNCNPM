@@ -46,6 +46,9 @@
           <address>
             <strong>{{ item.recipientName }} · {{ item.recipientPhone }}</strong
             ><span>{{ item.shippingAddress }}</span>
+            <span>
+              Thanh toán: {{ item.paymentMethod === 'BANK_TRANSFER' ? 'Chuyển khoản ngân hàng' : 'Tiền mặt khi nhận hàng' }}
+            </span>
           </address>
         </div>
         <footer>

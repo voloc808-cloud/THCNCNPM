@@ -1,6 +1,7 @@
 import type { PageMeta } from '../../products/models/product.models';
 export type OrderStatus =
   'PENDING' | 'CONFIRMED' | 'PROCESSING' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED';
+export type PaymentMethod = 'BANK_TRANSFER' | 'CASH_ON_DELIVERY';
 export interface OrderItem {
   productId: string;
   productName: string;
@@ -14,6 +15,7 @@ export interface Order {
   id: string;
   code: string;
   status: OrderStatus;
+  paymentMethod: PaymentMethod;
   subtotal: string | number;
   shippingFee: string | number;
   total: string | number;

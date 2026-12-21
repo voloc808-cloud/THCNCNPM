@@ -52,6 +52,7 @@ export const createApp = () => {
   const uploadsDirectory = path.resolve(process.cwd(), "uploads");
   fs.mkdirSync(uploadsDirectory, { recursive: true });
   app.disable("x-powered-by");
+  app.set("trust proxy", 1);
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
   app.use(express.json({ limit: "1mb" }));

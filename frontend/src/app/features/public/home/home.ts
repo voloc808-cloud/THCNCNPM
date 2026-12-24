@@ -62,6 +62,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('numbers') private numbersRef?: ElementRef<HTMLElement>;
   @ViewChild('heroVideo') private heroVideoRef?: ElementRef<HTMLVideoElement>;
+  @ViewChild('aboutVideo') private aboutVideoRef?: ElementRef<HTMLVideoElement>;
   @ViewChild('storyCopy') private storyRef?: ElementRef<HTMLElement>;
   @ViewChild('quote') private quoteRef?: ElementRef<HTMLElement>;
   @ViewChild('servicesHeading') private servicesHeadingRef?: ElementRef<HTMLElement>;
@@ -175,6 +176,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
 
     this.startHeroVideo();
+    this.startAboutVideoWhenVisible();
     this.setupStoryAnimation();
     this.setupQuoteAnimation();
     this.setupServicesHeadingAnimation();
@@ -233,6 +235,30 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       video.addEventListener('canplay', play, { once: true });
       video.load();
     }
+  }
+
+  private startAboutVideoWhenVisible() {
+    const video = this.aboutVideoRef?.nativeElement;
+    if (!video) return;
+
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+
+    const play = () => {
+      void video.play().catch(() => undefined);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        video.addEventListener('canplay', play, { once: true });
+        video.load();
+        if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) play();
+      },
+      { rootMargin: '300px 0px' },
+    );
+    observer.observe(video);
   }
 
   private setupStoryAnimation() {

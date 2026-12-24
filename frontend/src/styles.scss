@@ -289,6 +289,60 @@ body.light-theme .admin-page .lookbook-grid .actions button {
 body.light-theme .admin-page .lookbook-grid .actions button:hover {
   background: #ead8b8;
 }
+/* Use the same warm surface throughout every admin section and dialog. */
+body.light-theme .admin-page :is(.modal, .kpis article, .schedule-grid > article, .orders article) {
+  color: var(--text);
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+body.light-theme .admin-page :is(.page-head p, .toolbar label, .rank, .shift-list > div, .dayoff-list > div, .body p, .body address, .account-note, .password-customer, .password-hint) {
+  color: var(--muted);
+}
+body.light-theme .admin-page :is(.kpis small, .bar-col small, .legend, .rank small, .status-grid span, .orders small) {
+  color: var(--muted);
+}
+body.light-theme .admin-page :is(.schedule-grid > article, .orders article, .kpis article, .status-grid div, .attention span) {
+  border-color: var(--border);
+}
+body.light-theme .admin-page :is(.shift-list > div, .dayoff-list > div, .categories > span, .status-grid div, .attention span) {
+  background: var(--surface-2);
+}
+body.light-theme .admin-page :is(.body, .rank, .bars) {
+  border-color: var(--border);
+}
+body.light-theme .admin-page :is(.revenue-row, .dayoff-list p) {
+  color: var(--muted);
+}
+body.light-theme .admin-page .revenue-row i {
+  background: #dfd1bb;
+}
+body.light-theme .admin-page :is(.modal, .modal h2, .panel h2) {
+  color: var(--text);
+}
+body.light-theme .admin-page .button.secondary {
+  color: #76531e;
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+body.light-theme .admin-page .actions button,
+body.light-theme .admin-page .categories button {
+  color: #76531e;
+  border-color: var(--border);
+}
+body.light-theme .admin-page .button.danger {
+  color: #a34338;
+  border-color: #d8aaa3;
+}
+body.light-theme .admin-page :is(.status.ACTIVE, .status.CONFIRMED, .status.COMPLETED, .status.APPROVED) {
+  color: #326b39;
+  border-color: #a9c9a6;
+  background: #edf5e9;
+}
+body.light-theme .admin-page :is(.status.BLOCKED, .status.CANCELLED, .status.REJECTED) {
+  color: #9a4338;
+  border-color: #dfb1a9;
+  background: #fbefec;
+}
 body.light-theme :is(input:not([type='radio']):not([type='checkbox']), textarea, select) {
   color: var(--text);
   background-color: var(--surface);

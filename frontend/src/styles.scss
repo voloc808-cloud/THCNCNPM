@@ -355,3 +355,36 @@ body.light-theme footer {
   background: var(--surface-2);
   border-color: var(--border);
 }
+
+/* Mobile home layout is global so the component style budget stays bounded. */
+@media (max-width: 800px) {
+  app-home .home-story .chapter { min-height: auto; padding: 88px 22px 62px; }
+  app-home .home-story .hero { min-height: calc(100svh - 64px); justify-content: center; padding-top: 70px; padding-bottom: 84px; }
+  app-home .home-story .hero-copy { width: 100%; }
+  app-home .home-story .hero h1 { font-size: clamp(42px, 11vw, 57px); line-height: .94; letter-spacing: -.06em; }
+  app-home .home-story .hero .eyebrow { max-width: 100%; font-size: 9px; letter-spacing: .16em; }
+  app-home .home-story .lead { max-width: 42ch; margin: 22px 0 26px; font-size: 15px; line-height: 1.65; }
+  app-home .home-story .hero-actions { gap: 18px; }
+  app-home .home-story .scroll-cue { left: 22px; bottom: 16px; }
+  app-home .home-story .about { align-items: stretch; flex-direction: column; gap: 18px; padding-top: 44px; padding-bottom: 48px; }
+  app-home .home-story .about-video-col { display: block; width: 100%; align-self: auto; }
+  app-home .home-story .about-video-frame { width: 100%; height: clamp(250px, 52vw, 380px); }
+  app-home .home-story .about .section-card { width: 100%; padding: 18px 0 0; }
+  app-home .home-story :is(.chapter h2, .section-heading h2) { font-size: clamp(42px, 10vw, 62px); line-height: .98; }
+  app-home .home-story .numbers { gap: 12px; }
+  app-home .home-story .numbers span { font-size: 7px; }
+  app-home .home-story .numbers strong { font-size: 21px; }
+  app-home .home-story .services { min-height: auto; }
+  app-home .home-story .service-grid { grid-template-columns: 1fr; gap: 10px; margin: 34px 0 24px; background: transparent; border: 0; }
+  app-home .home-story .service-card { min-height: 300px; padding: 24px; }
+  app-home .home-story .team-grid { gap: 16px; margin-top: 34px; }
+  app-home .home-story .gallery-grid { width: 100%; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(180px, 48vw)); }
+  app-home .home-story :is(.pricing-head, .contact-copy, .price-list, .map) { width: 100%; }
+}
+@media (max-width: 420px) {
+  app-home .home-story .chapter { padding-right: 18px; padding-left: 18px; }
+  app-home .home-story .hero h1 { font-size: clamp(39px, 10.8vw, 46px); }
+  app-home .home-story .hero .button { min-height: 46px; padding-inline: 18px; }
+  app-home .home-story .numbers { gap: 8px; }
+  app-home .home-story .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 260px); }
+}

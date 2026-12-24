@@ -58,11 +58,13 @@
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
 }
 :host-context(body.light-theme) .service-card.has-image footer {
-  background: #fffaf2;
-  color: #655644;
+  background: rgba(16, 14, 12, 0.9);
+  color: #c8bcaa;
+  border-color: rgba(201, 155, 80, 0.28);
+  backdrop-filter: blur(8px);
 }
 :host-context(body.light-theme) .service-card.has-image footer strong {
-  color: #8d6424;
+  color: #dfb765;
 }
 .service-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));

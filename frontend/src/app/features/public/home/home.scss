@@ -48,6 +48,31 @@
 :host-context(body.light-theme) .team-card small {
   color: #c18a38;
 }
+/* Keep text readable over service photography in the light theme. */
+:host-context(body.light-theme) .service-card.has-image::after {
+  background: linear-gradient(180deg, rgba(20, 16, 11, 0.34), rgba(20, 16, 11, 0.82) 70%, rgba(20, 16, 11, 0.92));
+}
+:host-context(body.light-theme) .service-card.has-image :is(.no, h3, .service-icon),
+:host-context(body.light-theme) .service-card.has-image > p {
+  color: #fff7e9;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
+}
+:host-context(body.light-theme) .service-card.has-image footer {
+  background: #fffaf2;
+  color: #655644;
+}
+:host-context(body.light-theme) .service-card.has-image footer strong {
+  color: #8d6424;
+}
+.service-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .service-grid { grid-template-columns: 1fr; }
+}
 /* Soft video edges in light mode */
 :host-context(body.light-theme) .hero-video-frame,
 :host-context(body.light-theme) .about-video-frame {

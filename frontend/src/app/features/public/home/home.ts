@@ -61,6 +61,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   private counterFrame = 0;
 
   @ViewChild('numbers') private numbersRef?: ElementRef<HTMLElement>;
+  @ViewChild('heroVideo') private heroVideoRef?: ElementRef<HTMLVideoElement>;
   @ViewChild('storyCopy') private storyRef?: ElementRef<HTMLElement>;
   @ViewChild('quote') private quoteRef?: ElementRef<HTMLElement>;
   @ViewChild('servicesHeading') private servicesHeadingRef?: ElementRef<HTMLElement>;
@@ -173,6 +174,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   ngAfterViewInit() {
     if (!isPlatformBrowser(this.platformId)) return;
 
+    this.startHeroVideo();
     this.setupStoryAnimation();
     this.setupQuoteAnimation();
     this.setupServicesHeadingAnimation();
@@ -211,6 +213,26 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       );
       this.numberObserver.observe(numbers);
     });
+  }
+
+  private startHeroVideo() {
+    const video = this.heroVideoRef?.nativeElement;
+    if (!video) return;
+
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+
+    const play = () => {
+      void video.play().catch(() => undefined);
+    };
+
+    if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+      play();
+    } else {
+      video.addEventListener('canplay', play, { once: true });
+      video.load();
+    }
   }
 
   private setupStoryAnimation() {

@@ -162,3 +162,118 @@ a {
 body { transition: background-color 0.55s ease, color 0.55s ease; }
 body.light-theme .form-field label { color: #695d50; }
 body.light-theme .form-field input { border-color: #cdbb9d; background: #fffaf3; color: #241d16; }
+
+/* Keep the lamp theme consistent across every application area. */
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) {
+  color: var(--text);
+  background: var(--bg) !important;
+}
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) > aside {
+  color: var(--text);
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+}
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) :is(.profile-mini, .identity, .person) {
+  border-color: var(--border);
+}
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) :is(.profile-mini strong, .identity strong, .person strong) {
+  color: var(--text);
+}
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) :is(.profile-mini small, .identity small, .person small, nav a) {
+  color: var(--muted);
+}
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) nav a:hover,
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) nav a.active {
+  color: #8d6424;
+  background: #e6dac6;
+  border-color: #b98b47;
+}
+body.light-theme :is(.member-note, .aside-note, .note) {
+  color: var(--text);
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+body.light-theme :is(.dashboard, .admin-page, .staff-page, .page-container, .booking, .profile-page, .reviews-page) {
+  color: var(--text);
+}
+body.light-theme :is(.history, .booking, .profile-page, .cart, .checkout, .orders, .shop, .detail, .reviews-page, .auth-page) {
+  color: var(--text);
+  background: var(--bg) !important;
+}
+body.light-theme .dashboard {
+  background: radial-gradient(circle at 90% 0, #ead8b8, transparent 32%);
+}
+body.light-theme .dashboard .welcome,
+body.light-theme .dashboard .ritual blockquote,
+body.light-theme .admin-page .page-head p,
+body.light-theme .staff-page .page-head p {
+  color: #74695b;
+}
+body.light-theme .dashboard .quick-grid a:not(.primary-card),
+body.light-theme .dashboard .ritual,
+body.light-theme :is(.admin-page, .staff-page) :is(.card, .panel, .table-wrap),
+body.light-theme :is(.cart, .checkout, .orders, .shop, .detail, .profile-page, .reviews-page) :is(article, aside, .panel, .fields, .summary, .info, .review-card) {
+  color: var(--text);
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+body.light-theme .profile-page form,
+body.light-theme .history .appointment-list article,
+body.light-theme .booking :is(.wizard-body, .choice-grid button, .date-picker, .slots, .confirmation, .success),
+body.light-theme .booking .slot-grid button,
+body.light-theme .history .date-block {
+  color: var(--text);
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+body.light-theme .history :is(.filters button, .date-block b, .details p),
+body.light-theme .profile-page :is(.tabs button, header > p:last-child, aside p),
+body.light-theme .booking :is(.date-picker p, .slots .empty, .choice-grid button p, .choice-grid button small) {
+  color: var(--muted);
+}
+body.light-theme .history .filters button.active,
+body.light-theme .booking .choice-grid button.selected,
+body.light-theme .booking .slot-grid button.selected {
+  color: #76531e;
+  background: #ead8b8 !important;
+  border-color: #b98b47 !important;
+}
+body.light-theme .auth-visual {
+  background: radial-gradient(circle at 50% 35%, #ead8b8, #f4efe7 70%);
+}
+body.light-theme .auth-visual blockquote,
+body.light-theme .auth-visual p {
+  color: #554736;
+}
+body.light-theme .dashboard .quick-grid a strong,
+body.light-theme .dashboard .quick-grid a:not(.primary-card) {
+  color: var(--text);
+}
+body.light-theme .dashboard .quick-grid a span,
+body.light-theme .dashboard .ritual span,
+body.light-theme :is(.admin-page, .staff-page) :is(.card small, td, .pagination, .form-grid label) {
+  color: var(--muted);
+}
+body.light-theme :is(.admin-page, .staff-page) :is(th, .toolbar input, .toolbar select, .form-grid input, .form-grid select, .form-grid textarea) {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+body.light-theme :is(.admin-page, .staff-page) th {
+  background: #e9dfcf;
+}
+body.light-theme :is(.admin-page, .staff-page) :is(th, td) {
+  border-color: var(--border);
+}
+body.light-theme :is(input:not([type='radio']):not([type='checkbox']), textarea, select) {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+body.light-theme :is(.customer-shell, .admin-shell, .staff-shell) main {
+  background: var(--bg);
+}
+body.light-theme footer {
+  background: var(--surface-2);
+  border-color: var(--border);
+}

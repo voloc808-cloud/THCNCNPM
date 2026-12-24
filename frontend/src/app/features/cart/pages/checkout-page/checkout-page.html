@@ -22,6 +22,28 @@
         ><label class="wide"
           >Ghi chú<textarea name="note" [(ngModel)]="customerNote"></textarea>
         </label>
+        <fieldset class="wide payment-method">
+          <legend>Phương thức thanh toán</legend>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="BANK_TRANSFER" [(ngModel)]="paymentMethod" />
+            Chuyển khoản ngân hàng bằng QR
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="CASH" [(ngModel)]="paymentMethod" />
+            Thanh toán tiền mặt khi nhận hàng
+          </label>
+          @if (paymentMethod === 'BANK_TRANSFER') {
+            <div class="qr-payment">
+              <img [src]="qrUrl" alt="Mã QR chuyển khoản Vietcombank" />
+              <div>
+                <strong>Vietcombank · 1032093945</strong>
+                <span>Chủ tài khoản: VO THAI LOC</span>
+                <span>Số tiền: {{ total() | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN' }}</span>
+                <small>Quét mã bằng ứng dụng ngân hàng. Đơn hàng sẽ được xác nhận sau khi cửa hàng kiểm tra chuyển khoản.</small>
+              </div>
+            </div>
+          }
+        </fieldset>
       </div>
       <aside>
         <h2>Đơn hàng</h2>
@@ -41,9 +63,10 @@
         <p>
           <span>Giao hàng dự kiến</span
           ><strong>{{
-            (cart.subtotal() >= 500000 ? 0 : 30000) | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN'
+            shippingFee() | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN'
           }}</strong>
         </p>
+        <p class="total-row"><span>Tổng thanh toán</span><strong>{{ total() | currency: 'VND' : 'symbol' : '1.0-0' : 'vi-VN' }}</strong></p>
         <button [disabled]="saving()">
           {{ saving() ? 'Đang đặt hàng...' : 'Xác nhận đặt hàng' }}
         </button>

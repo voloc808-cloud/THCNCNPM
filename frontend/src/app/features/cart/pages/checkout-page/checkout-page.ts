@@ -25,6 +25,17 @@ export class CheckoutPage implements OnInit {
   recipientPhone = '';
   shippingAddress = '';
   customerNote = '';
+  paymentMethod: 'BANK_TRANSFER' | 'CASH' = 'BANK_TRANSFER';
+  readonly shippingFee = () => (this.cart.subtotal() >= 500000 ? 0 : 30000);
+  readonly total = () => this.cart.subtotal() + this.shippingFee();
+  get qrUrl() {
+    const query = new URLSearchParams({
+      amount: String(this.total()),
+      addInfo: 'ROYAL BARBER THANH TOAN',
+      accountName: 'VO THAI LOC',
+    });
+    return `https://img.vietqr.io/image/VCB-1032093945-compact2.svg?${query.toString()}`;
+  }
   ngOnInit() {
     const u = this.auth.user();
     this.recipientName = u?.fullName ?? '';

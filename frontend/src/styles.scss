@@ -265,6 +265,30 @@ body.light-theme :is(.admin-page, .staff-page) th {
 body.light-theme :is(.admin-page, .staff-page) :is(th, td) {
   border-color: var(--border);
 }
+/* Admin lookbook cards keep their own dark surface in the component styles. */
+body.light-theme .admin-page .lookbook-grid article {
+  color: var(--text);
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+body.light-theme .admin-page .lookbook-grid .preview {
+  background: var(--surface-2);
+}
+body.light-theme .admin-page .lookbook-grid .item-copy h2 {
+  color: var(--text);
+}
+body.light-theme .admin-page .lookbook-grid .item-copy > span,
+body.light-theme .admin-page .lookbook-grid .item-copy > small {
+  color: #8d6424;
+}
+body.light-theme .admin-page .lookbook-grid .actions button {
+  color: #76531e;
+  background: var(--surface);
+  border-color: var(--border);
+}
+body.light-theme .admin-page .lookbook-grid .actions button:hover {
+  background: #ead8b8;
+}
 body.light-theme :is(input:not([type='radio']):not([type='checkbox']), textarea, select) {
   color: var(--text);
   background-color: var(--surface);

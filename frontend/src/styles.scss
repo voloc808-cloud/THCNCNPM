@@ -231,6 +231,25 @@ body.light-theme .profile-page :is(.tabs button, header > p:last-child, aside p)
 body.light-theme .booking :is(.date-picker p, .slots .empty, .choice-grid button p, .choice-grid button small) {
   color: var(--muted);
 }
+body.light-theme .booking .wizard-footer {
+  color: var(--text);
+  background: rgba(236, 226, 211, 0.97) !important;
+  border-color: var(--border);
+  box-shadow: 0 -8px 24px rgba(89, 65, 35, 0.08);
+}
+body.light-theme .booking .wizard-footer .back {
+  color: #705e46;
+}
+body.light-theme .booking .wizard-footer .summary span {
+  color: #796d5e;
+}
+body.light-theme .booking .wizard-footer .summary strong {
+  color: #8d6424;
+}
+body.light-theme .booking .wizard-footer .button:disabled {
+  opacity: 0.72;
+  background: #c9a96e;
+}
 body.light-theme .history .filters button.active,
 body.light-theme .booking .choice-grid button.selected,
 body.light-theme .booking .slot-grid button.selected {

@@ -16,9 +16,8 @@ export const staffListSchema = paginationSchema.extend({
   status: z.nativeEnum(UserStatus).optional(),
 });
 export const staffIdSchema = z.object({ id: z.string().cuid() });
-export const createStaffSchema = z.object({
+const staffBaseFields = {
   email: z.string().trim().toLowerCase().email(),
-  password,
   fullName: z.string().trim().min(2).max(120),
   phone: z
     .string()
@@ -36,12 +35,19 @@ export const createStaffSchema = z.object({
     .optional(),
   bio: z.string().trim().max(5000).nullable().optional(),
   specialties: z.string().trim().max(500).nullable().optional(),
-  yearsOfExperience: z.coerce.number().int().min(0).max(60).default(0),
-  isBookable: z.boolean().default(true),
-  serviceIds: z.array(z.string().cuid()).default([]),
+  yearsOfExperience: z.coerce.number().int().min(0).max(60),
+  isBookable: z.boolean(),
+  serviceIds: z.array(z.string().cuid()),
+};
+export const createStaffSchema = z.object({
+  ...staffBaseFields,
+  password,
+  yearsOfExperience: staffBaseFields.yearsOfExperience.default(0),
+  isBookable: staffBaseFields.isBookable.default(true),
+  serviceIds: staffBaseFields.serviceIds.default([]),
 });
-export const updateStaffSchema = createStaffSchema
-  .omit({ password: true })
+export const updateStaffSchema = z
+  .object(staffBaseFields)
   .partial()
   .extend({
     password: password.optional(),
